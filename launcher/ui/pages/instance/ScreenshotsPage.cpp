@@ -425,7 +425,7 @@ void ScreenshotsPage::on_actionUpload_triggered()
     auto job = NetJob::Ptr(new NetJob("Screenshot Upload", APPLICATION->network()));
 
     ProgressDialog dialog(this);
-    dialog.setSkipButton(true, tr("Abort"));
+    dialog.showSkipButton();
 
     if (selection.size() < 2) {
         auto item = selection.at(0);
@@ -533,10 +533,11 @@ void ScreenshotsPage::on_actionDelete_triggered()
     const qsizetype count = selected.size();
     QString text;
     if (count > 1) {
-        text = tr("You are about to delete %1 screenshots.\n"
-                  "This may be permanent and they will be gone from the folder.\n\n"
-                  "Are you sure?")
-                   .arg(count);
+        text =
+            tr("You are about to delete %n screenshots.\n"
+               "This may be permanent and they will be gone from the folder.\n\n"
+               "Are you sure?",
+               "", count);
     } else {
         text =
             tr("You are about to delete the selected screenshot.\n"

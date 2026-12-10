@@ -58,6 +58,7 @@ runs:
       uses: hendrikmuhs/ccache-action@v1.2.23
       with:
         variant: sccache
+        max-size: 500M
         create-symlink: ${{ runner.os != 'Windows' }}
         key: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.artifact-name }}-sccache
 
@@ -117,7 +118,7 @@ runs:
       if: ${{ inputs.msystem == '' }}
       uses: actions/setup-python@v7
       with:
-        python-version: '3.14'
+        python-version: '3.15'
 
     - name: Install Qt
       uses: jurplel/install-qt-action@v4
